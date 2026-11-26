@@ -207,7 +207,7 @@ architecture tb of feature_test_agent is
         sbe                 : in  std_logic_vector(3 downto 0);
 
         -- Interrupt Interface
-        int                 : out std_logic;
+        irq                 : out std_logic;
 
         -- CAN Bus Interface
         can_tx              : out std_logic;
@@ -263,7 +263,7 @@ architecture tb of feature_test_agent is
         mbm_write_response_valid    : in  std_logic;
 
         -- Interrupt
-        int                         : out std_logic;
+        irq                         : out std_logic;
 
         -- CAN Bus Interface
         can_tx                      : out std_logic;
@@ -313,7 +313,7 @@ begin
             sbe                 => mbs_sbe,
 
             -- Interrupt Interface - not needed for test node
-            int                 => open,
+            irq                 => open,
 
             -- CAN Bus Interface
             can_tx              => test_node_can_tx,
@@ -369,7 +369,7 @@ begin
             mbm_write_response_valid    => mbm_write_response_valid,
 
             -- Interrupt
-            int                         => open,
+            irq                         => open,
 
             -- CAN Bus Interface
             can_tx                      => test_node_can_tx,

@@ -201,6 +201,11 @@ package test_controller_agent_pkg is
     signal feature_done             : std_logic := '0';
     signal feature_result           : std_logic := '0';
 
+    -- Interface between test controller agent and reference test agent
+    signal reference_start          : std_logic := '0';
+    signal reference_done           : std_logic := '0';
+    signal reference_result         : std_logic := '0';
+
     -- Interface between main test controller process and compliance test
     -- process (within test controller agent)
     signal cosim_start              : std_logic := '0';

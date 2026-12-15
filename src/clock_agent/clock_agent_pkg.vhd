@@ -88,7 +88,7 @@ package clock_agent_pkg is
     ---------------------------------------------------------------------------
     component clock_agent is
     generic (
-        G_COM_ID                : natural := C_CAN_AGENT_DEF_ID
+        G_COM_ID                : natural
     );
     port (
         -- Generated clock output

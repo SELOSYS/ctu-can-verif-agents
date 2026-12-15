@@ -84,16 +84,6 @@ use ctu_can_agents.tb_types_pkg.all;
 
 package tb_communication_pkg is
 
-    -- Default Agent ID
-    constant C_RESET_AGENT_DEF_ID               : natural := 0;
-    constant C_CLOCK_AGENT_DEF_ID               : natural := 1;
-    constant C_MEM_BUS_AGENT_DEF_ID             : natural := 2;
-    constant C_CAN_AGENT_DEF_ID                 : natural := 3;
-    constant C_FEATURE_TEST_AGENT_DEF_ID        : natural := 4;
-    constant C_INTERRUPT_AGENT_DEF_ID           : natural := 5;
-    constant C_TIMESTAMP_AGENT_DEF_ID           : natural := 6;
-    constant C_TEST_PROBE_AGENT_DEF_ID          : natural := 7;
-
     constant COM_PKG_TAG                        : string := "Communication PKG: ";
 
     -----------------------------------------------------------------------

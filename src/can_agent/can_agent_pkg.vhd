@@ -90,7 +90,7 @@ package can_agent_pkg is
     generic(
         G_DRIVER_FIFO_DEPTH     : natural := 128;
         G_MONITOR_FIFO_DEPTH    : natural := 128;
-        G_COM_ID                : natural := C_CAN_AGENT_DEF_ID
+        G_COM_ID                : natural
     );
     port (
         -- CAN bus connections

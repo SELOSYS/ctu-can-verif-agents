@@ -97,9 +97,11 @@ package body tb_config_db_pkg is
         ) return t_config_db_str is
             variable ret : t_config_db_str := (others => ' ');
         begin
-            assert s'length <= C_CONFIG_DB_STR_LEN
-                report C_CONFIG_DB_TAG & "string '" & s & "' exceeds max length!"
-                severity failure;
+            if (s'length > C_CONFIG_DB_STR_LEN) then
+                check_m(s'length <= C_CONFIG_DB_STR_LEN,
+                        C_CONFIG_DB_TAG & "string '" & s & "' max length check!");
+            end if;
+
             ret(1 to s'length) := s;
             return ret;
         end function;
@@ -193,7 +195,10 @@ package body tb_config_db_pkg is
         ) return integer is
             variable item : t_config_db_item := get(name);
         begin
-            assert item.val_type(1 to 7) = "integer";
+            if (item.val_type(1 to 7) /= "integer") then
+                check_val_m(item.val_type(1 to 7), "integer",
+                            C_CONFIG_DB_TAG & "Item type for: " & name);
+            end if;
             return integer'value(item.val);
         end function;
 
@@ -202,7 +207,10 @@ package body tb_config_db_pkg is
         ) return boolean is
             variable item : t_config_db_item := get(name);
         begin
-            assert item.val_type(1 to 7) = "boolean";
+            if (item.val_type(1 to 6) /= "string") then
+                check_val_m(item.val_type(1 to 7), "string",
+                            C_CONFIG_DB_TAG & "Item type for: " & name);
+            end if;
             return boolean'value(item.val);
         end function;
 
@@ -211,7 +219,10 @@ package body tb_config_db_pkg is
         ) return string is
             variable item : t_config_db_item := get(name);
         begin
-            assert item.val_type(1 to 6) = "string";
+            if (item.val_type(1 to 6) /= "string") then
+                check_val_m(item.val_type(1 to 6), "string",
+                            C_CONFIG_DB_TAG & "Item type for: " & name);
+            end if;
             return item.val(1 to item.val_len);
         end function;
 
@@ -220,7 +231,10 @@ package body tb_config_db_pkg is
         ) return string is
             variable item : t_config_db_item := get(name);
         begin
-            assert item.val_type(1 to 6) = "string";
+            if (item.val_type(1 to 6) /= "string") then
+                check_val_m(item.val_type(1 to 6), "string",
+                            C_CONFIG_DB_TAG & "Item type for: " & name);
+            end if;
             return item.val(1 to item.val_len);
         end function;
 
@@ -229,7 +243,10 @@ package body tb_config_db_pkg is
         ) return time is
             variable item : t_config_db_item := get(name);
         begin
-            assert item.val_type(1 to 4) = "time";
+            if (item.val_type(1 to 4) /= "time") then
+                check_val_m(item.val_type(1 to 4), "time",
+                            C_CONFIG_DB_TAG & "Item type for: " & name);
+            end if;
             return time'value(item.val);
         end function;
 
@@ -266,7 +283,7 @@ package body tb_config_db_pkg is
             variable max_len : integer := 0;
         begin
             info_m("***************************************************************");
-            info_m(C_CONFIG_DB_TAG & " Content");
+            info_m(C_CONFIG_DB_TAG & "");
             info_m("***************************************************************");
             for i in 0 to num_entries - 1 loop
                 if (entries(i).name_len > max_len) then

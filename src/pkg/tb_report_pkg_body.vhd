@@ -212,6 +212,21 @@ package body tb_report_pkg is
                 line_num => line_num, file_name => file_name);
     end procedure;
 
+    procedure check_val_m(
+        observed    : in string;
+        expected    : in string;
+        msg         : in string;
+        line_num    : in natural := 0;
+        file_name   : in string  := ""
+    ) is
+    begin
+        check_m(expected = observed, msg &
+                LF & "Observed: " & observed &
+                LF & "Expected: " & expected,
+                line_num => line_num, file_name => file_name);
+    end procedure;
+
+
     procedure check_false_m(
         cond        : in boolean;
         msg         : in string;

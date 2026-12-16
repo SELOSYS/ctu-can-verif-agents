@@ -152,6 +152,14 @@ package tb_report_pkg is
         file_name   : in string  := ""
     );
 
+    procedure check_val_m(
+        observed    : in string;
+        expected    : in string;
+        msg         : in string;
+        line_num    : in natural := 0;
+        file_name   : in string  := ""
+    );
+
     procedure check_false_m(
                  cond        : in boolean;
                  msg         : in string;

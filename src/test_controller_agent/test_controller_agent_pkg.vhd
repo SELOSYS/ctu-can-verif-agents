@@ -108,6 +108,7 @@ package test_controller_agent_pkg is
         pli_data_in_2           : in  std_logic_vector(63 downto 0);
         pli_str_buf_in          : in  std_logic_vector(511 downto 0);
         pli_data_out            : out std_logic_vector(63 downto 0);
+        pli_test_name_array     : out std_logic_vector(511 downto 0);
 
         -- PLI interface for giving test control to compliance test library
         pli_control_req         : out std_logic := '0';

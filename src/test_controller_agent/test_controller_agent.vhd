@@ -108,6 +108,7 @@ entity test_controller_agent is
         pli_data_in_2           : in  std_logic_vector(63 downto 0);
         pli_str_buf_in          : in  std_logic_vector(511 downto 0);
         pli_data_out            : out std_logic_vector(63 downto 0);
+        pli_test_name_array     : out std_logic_vector(511 downto 0);
 
         -- PLI interface for giving test control to compliance test library
         pli_control_req         : out std_logic := '0';
@@ -320,6 +321,16 @@ begin
         wait for 5 ns;
         pli_clk <= '0';
         wait for 5 ns;
+    end process;
+
+    ---------------------------------------------------------------------------
+    -- Write test name to PLI interface signal
+    ---------------------------------------------------------------------------
+    p_test : process
+    begin
+        wait for 1 ns;
+        pli_str_to_logic_vector(config_db.get_string("TEST_NAME"), pli_test_name_array);
+        wait;
     end process;
 
     ---------------------------------------------------------------------------

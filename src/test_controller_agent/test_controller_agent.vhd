@@ -81,6 +81,7 @@ context ctu_can_agents.ieee_context;
 context ctu_can_agents.agents_deps_context;
 
 use ctu_can_agents.test_controller_agent_pkg.all;
+use ctu_can_agents.test_controller_agent_api_pkg.all;
 use ctu_can_agents.timestamp_agent_pkg.all;
 use ctu_can_agents.mem_bus_master_agent_pkg.all;
 use ctu_can_agents.mem_bus_slave_agent_pkg.all;
@@ -163,7 +164,12 @@ begin
         end if;
 
         -----------------------------------------------------------------------
-        -- Start the test (give command to corresponding test type agent)
+        -- Initialize test
+        -----------------------------------------------------------------------
+        initialize_test(default_channel);
+
+        -----------------------------------------------------------------------
+        -- Executed the test (give command to corresponding test type agent)
         -----------------------------------------------------------------------
         if (config_db.get_string("TEST_TYPE") = "compliance") then
             cosim_start <= '1';
@@ -187,6 +193,11 @@ begin
         cosim_start <= '0';
         feature_start <= '0';
         wait for 5 ns;
+
+        -----------------------------------------------------------------------
+        -- Finalize test
+        -----------------------------------------------------------------------
+        finalize_test(default_channel);
 
         test_done <= '1';
         test_success <= test_success_i;

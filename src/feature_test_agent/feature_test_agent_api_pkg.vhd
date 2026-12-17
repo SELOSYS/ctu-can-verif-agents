@@ -85,12 +85,10 @@ context ctu_can_agents.agents_deps_context;
 package feature_test_agent_api_pkg is
 
     ----------------------------------------------------------------------------
-    -- Initializes feature test.
-    --
-    --  Shall perform all Testbench or DUT settings needed before running
-    --  actual logic of the test. The same function runs in each feature test.
+    -- Initialize feature test.
     --
     -- Arguments:
+    --  test_name       Name of the test to execute
     --  channel         Communication channel
     ----------------------------------------------------------------------------
     procedure init_feature_test(
@@ -106,17 +104,6 @@ package feature_test_agent_api_pkg is
     ----------------------------------------------------------------------------
     procedure exec_feature_test(
         constant test_name  : in      string;
-        signal   chn        : inout   t_com_channel
-    );
-
-    ----------------------------------------------------------------------------
-    -- Exits feature test.
-    --
-    -- Arguments:
-    --  test_name       Name of the test to execute
-    --  channel         Communication channel
-    ----------------------------------------------------------------------------
-    procedure exit_feature_test(
         signal   chn        : inout   t_com_channel
     );
 

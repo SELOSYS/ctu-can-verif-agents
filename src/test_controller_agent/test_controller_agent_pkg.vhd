@@ -90,7 +90,12 @@ package test_controller_agent_pkg is
 
     component test_controller_agent is
     generic (
-        G_COM_ID                : natural
+        G_COM_ID                            : natural;
+
+        G_RESET_AGENT_PLI_COM_ID            : natural;
+        G_CLOCK_AGENT_PLI_COM_ID            : natural;
+        G_MEM_BUS_MASTER_AGENT_PLI_COM_ID   : natural;
+        G_CAN_AGENT_PLI_COM_ID              : natural
     );
     port (
         -- VIP test control / status signals
@@ -713,6 +718,7 @@ package body test_controller_agent_pkg is
     ) is
         variable param_name     : string(1 to 64);
         variable pli_data_out_i : std_logic_vector(63 downto 0) := (OTHERS => '0');
+        variable tmp_int        : integer;
     begin
         case pli_cmd is
         when PLI_TEST_AGNT_TEST_END =>
@@ -733,46 +739,52 @@ package body test_controller_agent_pkg is
             end loop;
             info_m("Cosimulation queries parameter: " & param_name(1 to 64));
 
-            /*
-
-            TODO: Need to adapt this to read from Config DB, not directly generics !!!
-
             if (param_name(1 to 20) = "CFG_DUT_CLOCK_PERIOD") then
-                pli_time_to_logic_vector(cfg_sys_clk_period_i, pli_data_out_i);
+                pli_time_to_logic_vector(config_db.get("CLK_CAN_PERIOD"), pli_data_out_i);
                 pli_data_out <= pli_data_out_i;
 
             -- Data bit time
             -- MUST BE BEFORE the Nominal Bit time!!!
             elsif (param_name(1 to 14) = "CFG_DUT_BRP_FD") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_brp_fd_i, pli_data_out'length));
+                tmp_int := config_db.get("BRP_FD");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 15) = "CFG_DUT_PROP_FD") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_prop_fd_i, pli_data_out'length));
+                tmp_int := config_db.get("PROP_FD");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 14) = "CFG_DUT_PH1_FD") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_ph_1_fd_i, pli_data_out'length));
+                tmp_int := config_db.get("PH_1_FD");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 14) = "CFG_DUT_PH2_FD") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_ph_2_fd_i, pli_data_out'length));
+                tmp_int := config_db.get("PH_2_FD");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 14) = "CFG_DUT_SJW_FD") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_sjw_fd_i, pli_data_out'length));
+                tmp_int := config_db.get("SJW_FD");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             -- Nominal bit time
             elsif (param_name(1 to 11) = "CFG_DUT_BRP") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_brp_i, pli_data_out'length));
+                tmp_int := config_db.get("BRP");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 12) = "CFG_DUT_PROP") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_prop_i, pli_data_out'length));
+                tmp_int := config_db.get("PROP");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 11) = "CFG_DUT_PH1") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_ph_1_i, pli_data_out'length));
+                tmp_int := config_db.get("PH_1");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 11) = "CFG_DUT_PH2") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_ph_2_i, pli_data_out'length));
+                tmp_int := config_db.get("PH_2");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             elsif (param_name(1 to 11) = "CFG_DUT_SJW") then
-                pli_data_out <= std_logic_vector(to_unsigned(cfg_sjw_i, pli_data_out'length));
+                tmp_int := config_db.get("SJW");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
             else
                 error_m("Unsupported configuration parameter name: " & param_name);
@@ -780,9 +792,8 @@ package body test_controller_agent_pkg is
 
 
         when PLI_TEST_AGNT_GET_SEED =>
-            pli_data_out <= std_logic_vector(to_unsigned(cfg_seed_i, pli_data_out'length));
-
-            */
+            tmp_int := config_db.get("SEED");
+            pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
 
         when others =>
             error_m("VPI: Unknown test agent command with code: 0x" & to_hstring(pli_cmd));

@@ -90,7 +90,19 @@ use ctu_can_agents.can_agent_pkg.all;
 
 entity test_controller_agent is
     generic (
-        G_COM_ID                : natural
+        G_COM_ID                            : natural;
+
+        -- Communication IDs for commands incoming from PLI compliance library
+        --
+        -- TODO: Rework this better!
+        --  Compliance test library does not necessarily need to directly talk
+        --  to Reset agent, Clock agent, etc . It would be much better to define
+        --  an API through which the compliance test suite controls the TB
+        --  regardless of the TB agents addresses.
+        G_RESET_AGENT_PLI_COM_ID            : natural;
+        G_CLOCK_AGENT_PLI_COM_ID            : natural;
+        G_MEM_BUS_MASTER_AGENT_PLI_COM_ID   : natural;
+        G_CAN_AGENT_PLI_COM_ID              : natural
     );
     port (
         -- VIP test control / status signals
@@ -241,14 +253,6 @@ begin
     -- Listen on PLI commands and send them to individual agents!
     -----------------------------------------------------------------------
     p_pli_listener : process
-        -- TODO: This is temporary hack just for the TB to compile !
-        --       Must extend the PLI interface to provide the address of
-        --       the agent that it wants to talk to !
-        --       This could be somehow provided via generics of this
-        --       module, but that is wrong! This information must be known
-        --       by the test sequence (as it must be aware of agents mappings
-        --       and connections to know what functionality to reach)!
-        variable com_id : integer := 0;
     begin
 
         -------------------------------------------------------------------
@@ -263,25 +267,25 @@ begin
         case pli_dest is
         when PLI_DEST_RES_GEN_AGENT =>
             pli_process_rst_agnt(pli_cmd, pli_data_out, pli_data_in,
-                                    default_channel, com_id);
+                                 default_channel, G_RESET_AGENT_PLI_COM_ID);
 
         when PLI_DEST_CLOCK_AGENT =>
             pli_process_clk_agent(pli_cmd, pli_data_out, pli_data_in,
-                                    default_channel, com_id);
+                                  default_channel, G_CLOCK_AGENT_PLI_COM_ID);
 
         when PLI_DEST_MEM_BUS_MASTER_AGENT =>
             pli_process_mem_bus_master_agent(pli_cmd, pli_data_out, pli_data_in,
-                                                default_channel, com_id);
+                                             default_channel, G_MEM_BUS_MASTER_AGENT_PLI_COM_ID);
 
         when PLI_DEST_CAN_AGENT =>
             pli_process_can_agent(pli_cmd, pli_data_out, pli_data_in,
-                pli_data_in_2, pli_str_buf_in, default_channel, com_id);
+                pli_data_in_2, pli_str_buf_in, default_channel, G_CAN_AGENT_PLI_COM_ID);
 
         when PLI_DEST_TEST_CONTROLLER_AGENT =>
             pli_process_test_agent(pli_cmd, pli_data_out, pli_data_in,
                 pli_str_buf_in, pli_test_end, pli_test_result);
 
-        -- TODO: Need to add Memory bus slave, DIO agent and Memory model!
+        -- TODO: Should add Memory bus slave, DIO agent and Memory model!
 
         when OTHERS =>
             error_m("Unknown agent destination: " & to_hstring(pli_dest));

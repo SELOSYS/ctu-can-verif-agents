@@ -87,6 +87,7 @@ package body tb_helpers_pkg is
         signal output      : out  std_logic_vector
     ) is
         variable cropped_length : integer := input'length;
+        variable output_high : integer := output'high;
     begin
         -- By default null everywhere, no string character
         output(output'length - 1 downto 0) <= (OTHERS => '0');
@@ -98,8 +99,8 @@ package body tb_helpers_pkg is
 
         -- Convert as if ASCII
         for i in 0 to cropped_length - 1 loop
-            output(i * 8 + 7 downto i * 8) <= std_logic_vector(to_unsigned(
-                    character'pos(input(input'length - i)), 8));
+            output(output_high - i * 8 downto output_high - i * 8 - 7) <=
+                    std_logic_vector(to_unsigned(character'pos(input(input'low + i)), 8));
         end loop;
     end procedure;
 

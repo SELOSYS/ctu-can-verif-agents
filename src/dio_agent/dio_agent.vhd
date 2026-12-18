@@ -111,6 +111,27 @@ begin
         variable timeout     : time;
         variable data        : std_logic;
         variable com_data    : t_com_data;
+
+        procedure wait_signal_delta_glitch_free(
+            signal      sig      : in std_logic;
+                        value    : in std_logic;
+            constant    timeout  : in time
+        ) is
+            variable start_time : time;
+        begin
+            start_time := now;
+            while true loop
+                wait until sig = '1';
+                wait for 1 ps;
+                if (sig = value) then
+                    exit;
+                end if;
+                if (timeout > 0 ns and now - start_time > timeout) then
+                    exit;
+                end if;
+            end loop;
+        end procedure;
+
     begin
         receive_start(default_channel, G_COM_ID, token, cmd, com_data);
 
@@ -133,26 +154,18 @@ begin
         when DIO_AGENT_CMD_WAIT_UNTIL_VALUE =>
             timeout := get_param(com_data);
             data := get_param(com_data);
-            if (timeout > 0 ns) then
-                wait until dio = data for timeout;
-            else
-                wait until dio = data;
-            end if;
+            wait_signal_delta_glitch_free(dio, data, timeout);
 
         when DIO_AGENT_CMD_WAIT_UNTIL_RISING_EDGE =>
             timeout := get_param(com_data);
-            if (timeout > 0 ns) then
-                wait until rising_edge(dio) for timeout;
-            else
-                wait until rising_edge(dio);
-            end if;
+            check_m(dio /= '1' and dio /= 'H',
+                    DIO_AGENT_TAG & "Wait on rising edge, but signal is already 1");
+            wait_signal_delta_glitch_free(dio, '1', timeout);
 
         when DIO_AGENT_CMD_WAIT_UNTIL_FALLING_EDGE =>
-            if (timeout > 0 ns) then
-                wait until falling_edge(dio) for timeout;
-            else
-                wait until falling_edge(dio);
-            end if;
+            check_m(dio /= '1' and dio /= 'H',
+                    DIO_AGENT_TAG & "Wait on rising edge, but signal is already 0");
+            wait_signal_delta_glitch_free(dio, '0', timeout);
 
         when others =>
             info_m("Invalid message type: " & integer'image(cmd));

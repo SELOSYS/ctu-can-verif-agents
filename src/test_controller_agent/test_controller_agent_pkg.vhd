@@ -739,7 +739,15 @@ package body test_controller_agent_pkg is
             end loop;
             info_m("Cosimulation queries parameter: " & param_name(1 to 64));
 
-            if (param_name(1 to 20) = "CFG_DUT_CLOCK_PERIOD") then
+            if (param_name(1 to 18) = "CFG_ELEM_TEST_FROM") then
+                tmp_int := config_db.get("ELEM_TEST_FROM");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
+
+            elsif (param_name(1 to 16) = "CFG_ELEM_TEST_TO") then
+                tmp_int := config_db.get("ELEM_TEST_TO");
+                pli_data_out <= std_logic_vector(to_unsigned(tmp_int, pli_data_out'length));
+
+            elsif (param_name(1 to 20) = "CFG_DUT_CLOCK_PERIOD") then
                 pli_time_to_logic_vector(config_db.get("CLK_CAN_PERIOD"), pli_data_out_i);
                 pli_data_out <= pli_data_out_i;
 

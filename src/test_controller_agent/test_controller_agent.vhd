@@ -171,7 +171,8 @@ begin
         -----------------------------------------------------------------------
         -- Executed the test (give command to corresponding test type agent)
         -----------------------------------------------------------------------
-        if (config_db.get_string("TEST_TYPE") = "compliance") then
+        if (config_db.get_string("TEST_TYPE") = "compliance" or
+            config_db.get_string("TEST_TYPE") = "reference") then
             cosim_start <= '1';
             wait until cosim_done = '1';
             test_success_i := pli_test_result;
@@ -181,13 +182,8 @@ begin
             wait until feature_done = '1';
             test_success_i := feature_result;
 
-        elsif (config_db.get_string("TEST_TYPE") = "reference") then
-            reference_start <= '1';
-            wait until reference_done = '1';
-            test_success_i := reference_result;
-
         else
-            error_m("Unknown test type!");
+            error_m("Unknown test type: " & config_db.get_string("TEST_TYPE"));
         end if;
 
         cosim_start <= '0';

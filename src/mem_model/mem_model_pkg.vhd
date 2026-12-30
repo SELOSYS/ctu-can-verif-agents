@@ -197,6 +197,7 @@ package body mem_model_pkg is
         variable    initialized : out   boolean
     ) is
         variable com_data : t_com_data;
+        variable tmp : std_logic_vector(255 downto 0);
     begin
         assert (data'length mod 8 = 0);
         mem_model_info_m(id, "Get " & integer'image(data'length / 8) & " Bytes" &
@@ -205,7 +206,8 @@ package body mem_model_pkg is
         set_param(com_data, address);
         set_param_2(com_data, data'length);
         send(channel, id, MEM_MODEL_CMD_GET_DATA, com_data);
-        data := get_param(com_data)(data'length - 1 downto 0);
+        tmp := get_param(com_data);
+        data := tmp(data'length - 1 downto 0);
         initialized := get_param(com_data);
         mem_model_info_m(id, "Data obtained: 0x" & to_hstring(data));
     end procedure;

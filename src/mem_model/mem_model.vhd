@@ -386,9 +386,10 @@ begin
         case cmd is
         when MEM_MODEL_CMD_PUT_DATA =>
             size := get_param_2(com_data);
+            tmp_data := get_param(com_data);
             mem.put(
                 get_param(com_data),
-                get_param(com_data)(size - 1 downto 0)
+                tmp_data(size - 1 downto 0)
             );
 
         when MEM_MODEL_CMD_GET_DATA =>

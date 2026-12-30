@@ -92,7 +92,7 @@ package body tb_config_db_pkg is
         variable entries     : t_config_db_array;
         variable num_entries : natural := 0;
 
-        function to_config_db_str(
+        impure function to_config_db_str(
             constant s : string
         ) return t_config_db_str is
             variable ret : t_config_db_str := (others => ' ');

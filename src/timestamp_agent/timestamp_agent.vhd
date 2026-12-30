@@ -115,7 +115,7 @@ architecture tb of timestamp_agent is
     signal timestamp_preset     : std_logic;
 
     signal prescaler_ctr        : natural := 0;
-    signal last_clk_event       : time;
+    signal last_clk_event       : time := 0 ns;
 
 begin
 
